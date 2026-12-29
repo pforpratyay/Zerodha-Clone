@@ -1,5 +1,5 @@
 const {model}=require('mongoose');
-const {PositionsSchema}=require('../scehema/PositionsSchema');
+const {PositionsSchema}=require('../schema/PositionsSchema');
 
 const PositionsModel=model('positions',PositionsSchema);
 

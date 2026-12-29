@@ -209,11 +209,11 @@ const tempwatch=[
 // Route to insert dummy holdings
 app.get('/addholdings', async (req, res) => {
     try {
-        const existingData = await HoldingsModel.countDocuments();
+        // const existingData = await HoldingsModel.countDocuments();
 
-        if (existingData > 0) {
-            return res.send("Holdings data already exists!");
-        }
+        // if (existingData > 0) {
+        //     return res.send("Holdings data already exists!");
+        // }
 
         await HoldingsModel.insertMany(tempholdings);
 
@@ -228,11 +228,11 @@ app.get('/addholdings', async (req, res) => {
 // Route to insert Dummy Positions
 app.get('/addpositions', async (req, res) => {
     try {
-        const existingData = await PositionsModel.countDocuments();
+        // const existingData = await PositionsModel.countDocuments();
 
-        if (existingData > 0) {
-            return res.send("Positions data already exists!");
-        }
+        // if (existingData > 0) {
+        //     return res.send("Positions data already exists!");
+        // }
 
         await PositionsModel.insertMany(temppositions);
 
@@ -244,23 +244,23 @@ app.get('/addpositions', async (req, res) => {
     }
 });
 
-app.get('/addwatchlist', async (req, res) => {
-    try {
-        const existingData = await WatchListModel.countDocuments();
+// app.get('/addwatchlist', async (req, res) => {
+//     try {
+//         const existingData = await WatchListModel.countDocuments();
 
-        if (existingData > 0) {
-            return res.send("WatchList data already exists!");
-        }
+//         if (existingData > 0) {
+//             return res.send("WatchList data already exists!");
+//         }
 
-        await WatchListModel.insertMany(tempwatch);
+//         await WatchListModel.insertMany(tempwatch);
 
-        res.send("WatchList data inserted successfully!");
+//         res.send("WatchList data inserted successfully!");
 
-    } catch (error) {
-        console.log("Insertion Error:", error);
-        res.status(500).send("Failed to insert watchlist data!");
-    }
-});
+//     } catch (error) {
+//         console.log("Insertion Error:", error);
+//         res.status(500).send("Failed to insert watchlist data!");
+//     }
+// });
 
 // MongoDB Connection
 mongoose.connect(URL)
