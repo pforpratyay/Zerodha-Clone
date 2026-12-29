@@ -4,9 +4,9 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 
-const { HoldingsModel } = require('./model/HoldingsModel');
-const { PositionsModel } = require('./model/PositionsModel');
-const { WatchListModel } = require('./model/WatchListModel');
+const { HoldingsModel } = require('./models/HoldingsModel');
+const { PositionsModel } = require('./models/PositionsModel');
+const { WatchListModel } = require('./models/WatchListModel');
 
 const app = express();
 
