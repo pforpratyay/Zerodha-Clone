@@ -39,9 +39,9 @@ const Login = () => {
       console.log("Login Response:", response.data);
 
       alert("Login Successful!");
-
+      localStorage.setItem("username", response.data.user.username);
       // Navigate to dashboard
-      navigate("/dashboard");
+      navigate("/");
 
     } catch (error) {
 

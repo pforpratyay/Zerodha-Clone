@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-
+  const username = localStorage.getItem("username") || "USERID";
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
   };
@@ -90,8 +90,10 @@ const Menu = () => {
           </li>
           <li>
             <div className="profile" onClick={handleProfileClick}>
-              <div className="avatar">ZU</div>
-              <button className="username">USERID</button>
+              {/* <div className="avatar">ZU</div>
+              <button className="username">USERID</button> */}
+              <div className="avatar">{username.slice(0, 2).toUpperCase()}</div>
+              <button className="username">{username}</button>
               {isProfileDropdownOpen &&
                 <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton">
                   <li className="dropdown-item">support</li>

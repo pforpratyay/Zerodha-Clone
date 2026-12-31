@@ -48,7 +48,7 @@ const Signup = () => {
       const response = await axios.post(
         "http://localhost:3000/signup",
         {
-          name: name.trim(),
+          username: name.trim(),
           email: email.trim(),
           password: password
         },
@@ -60,9 +60,9 @@ const Signup = () => {
       console.log("Signup Response:", response.data);
 
       alert("Account created successfully!");
-
+      localStorage.setItem("username", response.data.user.username);
       // Navigate to dashboard
-      navigate("/dashboard");
+      navigate("/");
 
     } catch (error) {
 

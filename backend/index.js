@@ -17,7 +17,18 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const URL = process.env.MONGO_URL;
 
-app.use(cors());
+// app.use(cors());
+// app.use(
+//   cors({
+//     origin: ["http://localhost:3000"],
+//     methods: ["GET", "POST", "PUT", "DELETE"],
+//     credentials: true,
+//   })
+// );
+app.use(cors({
+    origin: /^http:\/\/(localhost|127\.0\.0\.1):\d+$/,
+    credentials: true,
+}));
 app.use(cookieParser());
 app.use(express.json());
 app.use("/", authRoute);
