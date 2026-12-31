@@ -4,10 +4,12 @@ require('dotenv').config();
 const express = require('express');
 const cors = require("cors");
 const mongoose = require('mongoose');
+const cookieParser = require("cookie-parser");
+const authRoute = require("./Routes/AuthRoute");
 
 const { HoldingsModel } = require('./models/HoldingsModel');
 const { PositionsModel } = require('./models/PositionsModel');
-const { WatchListModel } = require('./models/WatchListModel');
+const { OrdersModel } = require('./models/OrdersModel');
 // const { holdings } = require('../dashboard/src/data/data');
 
 const app = express();
@@ -16,7 +18,9 @@ const PORT = process.env.PORT || 3000;
 const URL = process.env.MONGO_URL;
 
 app.use(cors());
+app.use(cookieParser());
 app.use(express.json());
+app.use("/", authRoute);
 // Dummy Holdings Data
 // const tempholdings = [
 //     {
@@ -278,6 +282,19 @@ app.get("/allpositions", async (req,res)=>{
     let data=await PositionsModel.find({});
     res.send(data);
 })
+
+app.post("/newOrder", async (req, res) => {
+  let newOrder = new OrdersModel({
+    name: req.body.name,
+    qty: req.body.qty,
+    price: req.body.price,
+    mode: req.body.mode,
+  });
+
+  newOrder.save();
+
+  res.send("Order saved!");
+});
 // MongoDB Connection
 mongoose.connect(URL)
     .then(() => {

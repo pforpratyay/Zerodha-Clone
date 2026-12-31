@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import "./Menu.css";
 import { Link } from "react-router-dom";
 
 const Menu = () => {
@@ -88,12 +88,30 @@ const Menu = () => {
               </p>
             </Link>
           </li>
+          <li>
+            <div className="profile" onClick={handleProfileClick}>
+              <div className="avatar">ZU</div>
+              <button className="username">USERID</button>
+              {isProfileDropdownOpen &&
+                <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                  <li className="dropdown-item">support</li>
+                  <li className="dropdown-item">privacy</li>
+                  <li className="dropdown-item">policy</li>
+                  <Link
+                    to="/login"
+                  >
+                    <li className="dropdown-item">Login</li>
+                  </Link>
+                </ul>
+              }
+            </div>
+          </li>
         </ul>
-        <hr />
-        <div className="profile" onClick={handleProfileClick}>
+        {/* <hr /> */}
+        {/* <div className="profile" onClick={handleProfileClick}>
           <div className="avatar">ZU</div>
           <p className="username">USERID</p>
-        </div>
+        </div> */}
       </div>
     </div>
   );
